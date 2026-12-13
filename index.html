@@ -201,11 +201,11 @@ html.lightbox-open{overflow:hidden}
  .js .navlinks{display:none;position:absolute;top:100%;left:0;width:100%;background:var(--deep);padding:12px var(--gutter) 20px;border-bottom:1px solid var(--rule);max-height:calc(100svh - var(--header-h));overflow-y:auto}
  .js .navlinks.is-open{display:grid}.navlinks a{font-size:18px;min-height:48px;white-space:normal;line-height:1.35;padding:8px 0}
  .navlinks a::after{bottom:4px;right:28px}.scroll-trace{display:none}
- .hero{min-height:calc(100svh - var(--header-h));align-items:end;background:var(--ground)}
- .hero-art{inset:0 12px auto 12px;height:76%;min-height:490px;z-index:-2}
- .hero-art img{width:100%;margin-left:0;mask-image:none;object-fit:cover;object-position:60% 13%;animation:none}
- .hero::before{background:linear-gradient(0deg,#151420 0%,#151420fa 18%,#151420cc 35%,#15142000 66%),linear-gradient(90deg,#15142035,transparent 45%)}
- .hero-copy{width:100%;padding-top:clamp(270px,36svh,360px);padding-bottom:32px}
+ .hero{--mobile-portrait-h:clamp(350px,110vw,520px);min-height:calc(100svh - var(--header-h));align-items:end;background:var(--ground)}
+ .hero-art{inset:0 12px auto 12px;height:var(--mobile-portrait-h);min-height:0;z-index:-2}
+ .hero-art img{width:100%;height:100%;margin-left:0;mask-image:linear-gradient(180deg,#000 68%,transparent 100%);object-fit:cover;object-position:60% 13%;animation:none}
+ .hero::before{background:none}
+ .hero-copy{width:100%;padding-top:calc(var(--mobile-portrait-h) - 46px);padding-bottom:32px}
  .hero h1{font-size:clamp(58px,14.4vw,90px);margin-bottom:22px;letter-spacing:-.035em;line-height:1.18;white-space:normal;overflow-wrap:anywhere}
  .hero-text{font-size:19px;line-height:1.55;max-width:33ch}.hero-jump{font-size:18px;margin-top:22px;min-height:48px}
  .chapter-title{font-size:clamp(36px,7.5vw,44px);line-height:1.25;letter-spacing:-.02em;margin-bottom:36px;max-width:19ch}
@@ -218,14 +218,14 @@ html.lightbox-open{overflow:hidden}
  .habits .chapter-title{margin-bottom:40px}.day-spreads{gap:64px}.day-spread{grid-template-columns:minmax(0,1fr);gap:28px}
  .day-copy,.day-reverse .day-copy{padding-inline:0}
  .day-reverse .day-copy,.day-reverse .day-figure{grid-column:auto;grid-row:auto}
- .day-figure{grid-row:1}.day-copy{grid-row:2}.day-reverse .day-figure{grid-row:1}.day-reverse .day-copy{grid-row:2}
+ .day-figure,.day-reverse .day-figure{grid-row:2}.day-copy,.day-reverse .day-copy{grid-row:1}
  .habit h3{font-size:27px;line-height:1.32;margin-bottom:16px;max-width:24ch}.habit p{font-size:18px;line-height:1.65}
  .habit blockquote{font-size:17px;line-height:1.55;margin:9px 0 0 12px}.habit+.habit{margin-top:44px}.day-pair{gap:64px}
  .conversation .chapter-title{margin-bottom:32px}.dialogue-grid{grid-template-columns:minmax(0,1fr);gap:36px}
  .dialogue-aside{position:static;max-width:380px;justify-self:center;margin-top:12px}
  .dialogue-aside img{height:auto;mask-image:none}
  .dialogue{gap:24px}.exchange dt{font-size:17px}.exchange dd{font-size:21px;line-height:1.45}
- .rumors .chapter-title{margin-bottom:40px}.voices{grid-template-columns:minmax(0,1fr);gap:38px}.voice{padding:24px;min-height:0}.voice blockquote{font-size:22px;line-height:1.5}.voice figcaption{margin-top:14px;font-size:18px}
+ .rumors .chapter-title{margin-bottom:40px}.voices{grid-template-columns:minmax(0,1fr);gap:30px}.voice{width:80%;justify-self:center;padding:19px;min-height:0}.voice blockquote{font-size:18px;line-height:1.5}.voice figcaption{margin-top:11px;font-size:16px}
  .story-list{grid-template-columns:minmax(0,1fr);gap:36px}.story-button span:first-child{font-size:24px}.story-button{gap:16px}.unreleased{gap:12px}
  .journey{padding-top:32px}.gallery-shell{--gallery-height:clamp(140px,46vw,230px);--gallery-inset:0px;margin-inline:0}.journey-grid{gap:18px}.journey-entry{width:auto}
  .gallery-control{width:48px;height:64px;padding:8px}.gallery-prev{left:-12px;background:linear-gradient(90deg,#151420cc,transparent)}.gallery-next{right:-12px;background:linear-gradient(270deg,#151420cc,transparent)}
@@ -235,7 +235,7 @@ html.lightbox-open{overflow:hidden}
  .journey-entry figcaption{font-size:18px;margin-top:16px}
  .footer-inner{flex-direction:column;align-items:flex-start;gap:8px;font-size:17px}.site-footer{padding-block:24px}
 }
-@media(max-width:370px){:root{--gutter:18px}.hero-copy{padding-top:310px}.hero h1{font-size:58px}.hero-text{font-size:18px}.chapter-title{font-size:35px}.story-button{flex-wrap:wrap;gap:8px}}
+@media(max-width:370px){:root{--gutter:18px}.hero h1{font-size:58px}.hero-text{font-size:18px}.chapter-title{font-size:35px}.story-button{flex-wrap:wrap;gap:8px}}
 @media(prefers-reduced-motion:reduce){html,html.page-ready{scroll-behavior:auto}.hero-art img,.hero h1 .letter{animation:none}.js .chapter-title{opacity:1;transition:none}.navlinks a::after,.hero-jump span{transition:none}}
 </style>
 </head><body>
@@ -285,7 +285,7 @@ html.lightbox-open{overflow:hidden}
 <div class="story-list"><div class="story-feature"><a class="story-button story-link" href="story-wineskin.html"><span>История винного бурдюка</span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"></path></svg></a></div><div class="unreleased"><button aria-label="Биография · часть I — недоступна" class="story-button" disabled="" type="button"><span>Биография · часть I</span><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="11" rx="1" width="14" x="5" y="10"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"></path></svg></button><button aria-label="Биография · часть II — недоступна" class="story-button" disabled="" type="button"><span>Биография · часть II</span><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="11" rx="1" width="14" x="5" y="10"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"></path></svg></button></div></div>
 </div></section>
 <section class="chapter journey" id="gallery"><div class="wrap"><h2 class="chapter-title">Кадры из путешествия</h2><div class="gallery-shell"><div class="gallery-controls"><button aria-controls="journey-track" aria-label="Предыдущие кадры" class="gallery-control gallery-prev" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m14 5-7 7 7 7"></path></svg></button><button aria-controls="journey-track" aria-label="Следующие кадры" class="gallery-control gallery-next" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m10 5 7 7-7 7"></path></svg></button></div><div aria-label="Кадры из путешествия. Листайте стрелками влево и вправо." class="journey-grid" id="journey-track" role="region" tabindex="0">
-<figure class="journey-entry"><a aria-label="Открыть изображение: Каэл и Касель идут по ночному городу под дождём" class="gallery-image" draggable="false" href="assets/journey-night.webp"><img alt="Каэл и Касель идут по ночному городу под дождём" decoding="async" draggable="false" height="939" loading="lazy" src="assets/journey-night.webp" width="1675"/></a></figure>
+<figure class="journey-entry"><a aria-label="Открыть изображение: Прибытие в Даггерфорд" class="gallery-image" draggable="false" href="assets/journey-night.webp"><img alt="Каэл и Касель идут по ночному городу под дождём" decoding="async" draggable="false" height="939" loading="lazy" src="assets/journey-night.webp" width="1675"/></a><figcaption>Прибытие в Даггерфорд</figcaption></figure>
 <figure class="journey-entry"><a aria-label="Открыть изображение: Одновременный удар" class="gallery-image" draggable="false" href="assets/journey-simultaneous-strike.webp"><img alt="Каэл и Касель одновременно направляют клинки вперёд" decoding="async" draggable="false" height="1024" loading="lazy" src="assets/journey-simultaneous-strike.webp" width="768"/></a><figcaption>Одновременный удар</figcaption></figure>
 <figure class="journey-entry"><a aria-label="Открыть изображение: Касель на рассветном лугу рассматривает шрамы на боку" class="gallery-image" draggable="false" href="assets/journey-scars.webp"><img alt="Касель на рассветном лугу рассматривает шрамы на боку" class="" decoding="async" draggable="false" height="1452" loading="lazy" src="assets/journey-scars.webp" width="1083"/></a><figcaption>Касель просыпается и рассматривает два новых шрама.</figcaption></figure></div></div></div></section>
 </main>
