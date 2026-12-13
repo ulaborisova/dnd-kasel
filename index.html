@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+
+<html lang="ru"><head>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="dark" name="color-scheme"/><title>Касель</title><meta content="Касель" name="description"/>
+<link as="font" crossorigin="" href="assets/fonts/prata-400-normal-cyrillic.woff2" rel="preload" type="font/woff2"/>
+<link as="image" fetchpriority="high" href="assets/hero.webp" rel="preload"/>
+<link href="assets/fonts/fonts.css" rel="stylesheet"/>
+<!-- Saved particle effect for future use; deliberately disabled.
+<script defer src="assets/cursor-trail.js"></script>
+-->
+<script defer src="assets/cursor-lightning.js"></script>
+<style>
+:root{color-scheme:dark;--ground:#151420;--deep:#100f18;--panel:#202030;--text:#e8e9f1;--muted:#b9bacf;--accent:#c3b9ee;--rule:#59516f;--paper:#e9dfca;--paper-light:#f3ead8;--paper-edge:#d9c9ad;--paper-ink:#353027;--paper-caption:#655949;--body:'Alegreya',Georgia,serif;--display:'Prata',Georgia,serif;--name:'Cormorant Unicase',Georgia,serif;--page:1160px;--gutter:clamp(24px,4.5vw,72px);--header-h:72px;--space-section:clamp(88px,9vw,144px)}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--header-h) + 24px);background:var(--ground)}
+html.page-ready{scroll-behavior:smooth}
+body{margin:0;color:var(--text);background:var(--ground);font:19px/1.65 var(--body);overflow-wrap:break-word}
+::selection{background:#60547e;color:#f3f3ff}
+body{scrollbar-color:#86708b var(--ground)}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:5px}
+a:hover{color:#f2f2ff}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
+button{font:inherit}
+button:disabled{opacity:1}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,figure,blockquote,dl,dd{margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.18;color:var(--text)}
+p{max-width:62ch;text-wrap:pretty}
+h2,h3{text-wrap:balance}
+.wrap{width:min(var(--page),calc(100% - 2 * var(--gutter)));margin-inline:auto}
+.chapter{position:relative;padding-block:var(--space-section)}
+.chapter-title{font-size:clamp(38px,4.3vw,64px);max-width:20ch;margin-bottom:52px;letter-spacing:-.025em}
+.ink-reveal{opacity:0;filter:brightness(.6) blur(4px);translate:0 12px;transition:opacity .68s ease-out,filter .68s ease-out,translate .68s cubic-bezier(.2,.7,.2,1)}
+.ink-reveal.is-revealed{opacity:1;filter:none;translate:0 0}
+.quote-reveal{mask-image:linear-gradient(90deg,#000 45%,transparent 55%);mask-size:240% 100%;mask-position:100% 0;-webkit-mask-image:linear-gradient(90deg,#000 45%,transparent 55%);-webkit-mask-size:240% 100%;-webkit-mask-position:100% 0}
+.quote-reveal.is-revealed{animation:quote-write 1s cubic-bezier(.4,.1,.3,1) .096s both}
+@keyframes quote-write{from{mask-position:100% 0;-webkit-mask-position:100% 0}to{mask-position:0 0;-webkit-mask-position:0 0}}
+@media(prefers-reduced-motion:reduce){.ink-reveal,.ink-reveal.is-revealed{opacity:1;filter:none;translate:none;transition:none}.quote-reveal,.quote-reveal.is-revealed{mask-image:none;-webkit-mask-image:none;animation:none}}
+.skip{position:fixed;top:12px;left:12px;z-index:100;background:var(--text);color:var(--deep);padding:10px 18px;transform:translateY(-180%)}
+.skip:focus{transform:none}
+.skip:hover{color:var(--deep)}
+.site-header{position:sticky;top:0;z-index:30;background:var(--deep);border-bottom:1px solid #3b3043}
+.nav{width:min(1480px,calc(100% - 2 * var(--gutter)));margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px}
+.brand{font:400 24px/1.3 var(--name);text-decoration:none;color:var(--text);display:inline-flex;align-items:center;min-height:48px;flex:none}
+.navlinks{display:flex;align-items:center;justify-content:flex-end;gap:clamp(14px,1.7vw,28px)}
+.navlinks a{display:inline-flex;align-items:center;min-height:48px;color:var(--muted);font-size:16px;text-decoration:none;white-space:nowrap;position:relative}
+.navlinks a::after{content:'';position:absolute;bottom:7px;left:0;right:0;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.navlinks a:hover,.navlinks a[aria-current=location]{color:var(--text)}
+.navlinks a[aria-current=location]::after,.navlinks a:hover::after{transform:scaleX(1)}
+.menu-toggle{display:none;background:none;border:0;color:var(--text);min-width:94px;min-height:48px;padding:10px 0;text-align:right}
+.reading-progress{position:absolute;left:0;bottom:-1px;width:100%;height:1px;background:var(--accent);transform:scaleX(var(--progress,0));transform-origin:left;pointer-events:none}
+.scroll-trace{position:fixed;right:10px;top:calc(var(--header-h) + 26px);width:60px;height:calc(100vh - var(--header-h) - 64px);pointer-events:none;z-index:25;opacity:.9}
+.hero{position:relative;isolation:isolate;min-height:calc(100svh - var(--header-h));display:flex;align-items:center;overflow:hidden;background:#191825}
+.hero-art{position:absolute;inset:0 clamp(40px,8vw,160px) 0 38%;max-width:1120px;margin-left:auto;display:flex;align-items:center;justify-content:flex-end;z-index:-2;overflow:hidden}
+.hero-art img{width:auto;height:auto;max-height:100%;max-width:100%;margin-left:auto;object-fit:contain;object-position:right center;mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 84%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 5%,#000 92%,transparent 100%);mask-composite:intersect;animation:portrait-breath 28s ease-in-out infinite alternate}
+.hero::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#151420 0%,#151420f5 17%,#151420db 30%,#15142062 46%,#15142000 64%),linear-gradient(0deg,#151420 0%,#15142000 27%,#15142000 86%,#15142080 100%)}
+.hero-copy{padding-block:100px;width:min(740px,66%)}
+.hero h1{font-family:var(--name);font-size:clamp(72px,8.4vw,131px);line-height:1.12;letter-spacing:-.035em;margin-left:-.045em;margin-bottom:40px;white-space:nowrap}
+.hero h1 .letter{display:inline-block;animation:name-arrive 1.2s cubic-bezier(.19,1,.22,1) both;animation-delay:calc(var(--i)*65ms)}
+.hero-text{font-size:23px;line-height:1.6;max-width:660px;color:var(--text)}
+.hero-jump{display:inline-flex;align-items:center;min-height:48px;margin-top:30px;gap:24px;color:var(--text);text-decoration:none;border-bottom:1px solid var(--accent)}
+.hero-jump span{font-size:24px;transition:transform .25s ease}
+.hero-jump:hover span{transform:translateY(4px)}
+.hero-actions{display:flex;flex-direction:column;align-items:flex-start;gap:18px;margin-top:28px}
+.hero-actions .hero-jump{margin-top:0}
+@keyframes portrait-breath{to{transform:scale(1.025)}}
+@keyframes name-arrive{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.appearance{background:radial-gradient(ellipse at 76% 40%,#2c2d4866,transparent 64%),var(--ground)}
+.appearance-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.88fr);align-items:start;column-gap:clamp(48px,6vw,88px);row-gap:0}
+.appearance-grid>div{display:contents}
+.appearance .chapter-title{grid-column:1;grid-row:1;padding-top:32px}
+.appearance .lead{grid-column:1;grid-row:2;font-style:italic}
+.appearance .details{grid-column:1;grid-row:3;align-self:center}
+.appearance .chapter-title{margin-bottom:32px;max-width:none;font-size:clamp(38px,3.5vw,60px)}
+.appearance .lead,.appearance .details{margin-left:64px;max-width:460px}
+.appearance-figure{width:100%;max-width:460px;justify-self:center;grid-column:2;grid-row:2 / 4;align-self:center}
+.appearance .lead{margin-left:24px;max-width:540px;margin-bottom:24px;font-size:19px;line-height:1.65}
+.details{padding:0;list-style:none;margin:0}
+.details li{padding-block:14px;border-top:1px solid #4b3e5377;font-size:18px;line-height:1.6}
+.details strong{font-weight:700;color:var(--text)}
+.appearance-figure img{width:100%;mask-image:linear-gradient(0deg,transparent,#000 6%,#000 96%,transparent)}
+.habits{background:linear-gradient(180deg,var(--ground),#1c1c2b 45%,var(--ground))}
+.habits .chapter-title{max-width:18ch;margin-bottom:72px}
+.day-spreads{display:grid;gap:100px}.day-pair{display:grid;gap:56px}
+.day-spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:48px}
+.day-copy{padding-left:48px}
+.day-reverse .day-copy{padding-left:0;padding-right:48px}
+.day-reverse .day-copy{grid-column:2;grid-row:1}
+.day-reverse .day-figure{grid-column:1;grid-row:1}
+.day-figure{overflow:hidden}
+.day-figure img{width:100%;height:auto}
+.habit+.habit{margin-top:56px}
+.habit h3{font-size:clamp(26px,2.4vw,35px);line-height:1.25;margin-bottom:16px;max-width:24ch}
+.habit p{font-size:19px;line-height:1.65}
+.habit blockquote{font-size:18px;line-height:1.55;font-style:italic;color:var(--accent);margin:10px 0 0 24px;max-width:none;padding-left:1.2em;text-indent:-1.2em;text-wrap:pretty}
+.conversation{background:radial-gradient(ellipse at 22% 36%,#2c2d4866,transparent 62%),var(--ground)}
+.conversation{padding-block:64px 88px}
+.conversation .chapter-title{font-size:clamp(36px,3.8vw,56px);margin-bottom:32px}
+.dialogue-grid{display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);align-items:start;gap:clamp(48px,7vw,104px)}
+.dialogue-aside{position:sticky;top:calc(var(--header-h) + 64px);margin-top:56px}
+.dialogue-aside img{width:100%;mask-image:linear-gradient(180deg,#000 88%,transparent)}
+.dialogue{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;min-width:0}
+.exchange{min-width:0}
+.exchange dt{font-size:16px;line-height:1.45;color:var(--muted);margin-bottom:6px}
+.exchange dd{font-size:22px;line-height:1.4;color:var(--text);text-wrap:pretty}
+.kael-link{position:relative;display:inline-block;color:var(--accent);font-family:var(--name);font-size:1.12em;letter-spacing:.025em;text-decoration:none;white-space:nowrap}
+.kael-link::after{content:'';position:absolute;left:-.05em;right:-.08em;bottom:-.04em;height:.18em;border-bottom:1px solid currentColor;border-radius:0 0 65% 35%;transform:rotate(-5deg);pointer-events:none}
+.rumors{background:linear-gradient(180deg,var(--ground),var(--panel) 12%,var(--panel) 88%,var(--ground))}
+.rumors .chapter-title{margin-bottom:64px}
+.voices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:start}
+.voice{position:relative;isolation:isolate;background:var(--paper);padding:26px 28px;min-height:190px;box-shadow:1px 3px 5px #08070b30,0 12px 28px #08070b40;transform:rotate(var(--note-tilt,0deg))}
+/* Natural Paper by Mihaela Hinayon, via Subtle Patterns / Transparent Textures. */
+.voice::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:url('assets/natural-paper.png'),radial-gradient(ellipse at 0 0,var(--paper-light),transparent 65%),linear-gradient(180deg,transparent 80%,#a78c5d12);background-size:450px 450px,100% 100%,100% 100%;background-position:var(--paper-x,0px) var(--paper-y,0px),0 0,0 0;box-shadow:inset 0 0 18px #9f805014}
+.voice:nth-child(2n){--paper-x:-120px;--paper-y:-70px}.voice:nth-child(3n){--paper-x:-40px;--paper-y:-180px}
+.voice:nth-child(6n+1){--note-tilt:-.65deg}.voice:nth-child(6n+2){--note-tilt:.45deg}.voice:nth-child(6n+3){--note-tilt:-.3deg}.voice:nth-child(6n+4){--note-tilt:.5deg}.voice:nth-child(6n+5){--note-tilt:-.45deg}.voice:nth-child(6n){--note-tilt:.35deg}
+.voice blockquote{font-size:22px;line-height:1.48;font-style:italic;color:var(--paper-ink);text-wrap:pretty}
+.voice figcaption{font-size:17px;line-height:1.5;color:var(--paper-caption);margin-top:20px}
+.stories{background:var(--ground)}
+.story-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:clamp(40px,7vw,104px)}
+.story-link{text-decoration:none;color:var(--text)}
+.story-button.story-link,.story-button.story-link *{cursor:pointer}
+.story-link:hover{color:var(--accent)}
+.story-link svg,.story-button svg{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.5}
+.story-button:disabled{color:#898ea6;cursor:not-allowed}
+.story-button:disabled span{opacity:.75}
+.story-button{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--rule);padding:20px 0;color:var(--text);cursor:not-allowed}
+.story-button span:first-child{font-size:26px;line-height:1.3;min-width:0;overflow-wrap:anywhere}
+
+.unreleased{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;min-width:0}
+.journey{padding-top:64px;background:var(--ground)}
+
+.gallery-shell{--gallery-height:clamp(200px,28vw,320px);--gallery-inset:76px;position:relative;margin-inline:-76px;padding-inline:var(--gallery-inset)}
+.gallery-shell::before,.gallery-shell::after{content:'';position:absolute;top:0;width:24px;height:var(--gallery-height);z-index:1;pointer-events:none;opacity:0;transition:opacity .2s ease}
+.gallery-shell::before{left:var(--gallery-inset);background:linear-gradient(90deg,var(--ground),transparent)}
+.gallery-shell::after{right:var(--gallery-inset);background:linear-gradient(270deg,var(--ground),transparent)}
+.gallery-shell.has-previous::before,.gallery-shell.has-next::after{opacity:1}
+.gallery-controls{display:none}.js .gallery-controls{display:contents}
+.gallery-control{position:absolute;top:calc(var(--gallery-height)/2);transform:translateY(-50%);display:grid;place-items:center;width:60px;height:68px;padding:12px;border:0;background:none;color:var(--text);cursor:pointer;z-index:2;opacity:.8}
+.gallery-prev{left:0}.gallery-next{right:0}
+.gallery-control svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.2;transition:transform .25s ease}
+.gallery-prev:hover:not(:disabled) svg{transform:translateX(-4px)}.gallery-next:hover:not(:disabled) svg{transform:translateX(4px)}
+.gallery-control:hover:not(:disabled){opacity:1}.gallery-control:disabled{opacity:.2;cursor:default}
+.journey-grid{display:flex;gap:24px;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none;padding-bottom:4px;align-items:start;user-select:none;cursor:grab}
+.journey-grid::-webkit-scrollbar{display:none}
+.journey-grid:focus-visible{outline:2px solid var(--accent);outline-offset:8px}
+.journey-grid.is-dragging,.journey-grid.is-dragging *{cursor:grabbing!important}
+.journey-entry{flex:0 0 auto;min-width:0}
+.gallery-image{display:block;cursor:grab;text-decoration:none;-webkit-user-drag:none}
+.gallery-image:focus-visible{outline-offset:-3px}
+.journey-entry img{width:auto;height:var(--gallery-height);max-width:none;object-fit:contain;-webkit-user-drag:none}
+.journey-entry figcaption{width:0;min-width:100%}
+.lightbox{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:var(--text);overflow:hidden}
+.lightbox::backdrop{background:rgba(7,9,18,.92)}
+.lightbox-stage{width:100%;height:100%;display:grid;place-items:center;padding:64px 88px 72px}
+.lightbox figure{margin:0;max-width:100%;max-height:100%;display:flex;flex-direction:column;align-items:center;gap:14px}
+.lightbox-image{width:auto;height:auto;max-width:calc(100vw - 176px);max-height:calc(100dvh - 156px);object-fit:contain}
+.lightbox-caption{font-size:18px;line-height:1.4;max-width:60ch;text-align:center;color:var(--muted)}
+.lightbox-caption:empty{display:none}
+.lightbox button{position:absolute;display:grid;place-items:center;width:52px;height:52px;border:0;background:none;color:var(--text);cursor:pointer;padding:12px}
+.lightbox button:disabled{opacity:.2;cursor:default}
+.lightbox button svg{width:28px;height:28px;stroke:currentColor;stroke-width:1.5;fill:none}
+.lightbox-close{top:14px;right:20px}.lightbox-prev{left:18px;top:calc(50% - 26px)}.lightbox-next{right:18px;top:calc(50% - 26px)}
+/* Decorative cursor layer never intercepts page controls. */
+.cursor-trail{position:fixed;inset:0;width:100%;height:100%;z-index:29;pointer-events:none;color:var(--accent)}
+html.lightbox-open .cursor-trail{visibility:hidden}
+@media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.cursor-trail{display:none}}
+html.lightbox-open{overflow:hidden}
+@media(max-width:1360px) and (min-width:701px){.gallery-shell{--gallery-inset:44px;margin-inline:0}.gallery-control{width:48px;padding:8px}}
+.journey-entry figcaption{font-size:18px;line-height:1.5;color:var(--muted);font-style:italic;margin-top:18px;text-wrap:pretty;max-width:35ch}
+.site-footer{padding:32px 0 40px;background:var(--deep)}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:24px;color:var(--muted);font-size:16px}
+.footer-inner a{display:inline-flex;align-items:center;min-height:44px}
+@media(min-width:1600px){.hero-copy{padding-block:100px}.hero-art{left:38%}}
+@media(max-width:1100px){.nav{gap:16px}.navlinks{gap:16px}.navlinks a{font-size:15px}.scroll-trace{right:0;width:36px}.voices{gap:28px}.voice blockquote{font-size:22px}.dialogue-grid{gap:48px}}
+@media(max-width:900px){
+ :root{--gutter:40px;--space-section:88px}
+ .nav{flex-wrap:wrap;gap:0;min-height:68px}
+ .navlinks{width:100%;justify-content:space-between;flex-wrap:wrap;padding-bottom:8px}
+ .navlinks a{font-size:16px;min-height:44px}
+ .hero-copy{width:62%}.hero h1{font-size:80px}.hero-text{font-size:21px;max-width:29ch}
+ .hero-art{left:32%}.hero::before{background:linear-gradient(90deg,#151420 0%,#151420f0 13%,#151420ba 34%,#15142000 78%),linear-gradient(0deg,#151420,#15142000 45%)}
+ .appearance-grid{gap:40px;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+ .appearance .lead,.appearance .details{margin-left:24px}
+ .details li{font-size:17px}.appearance .lead{font-size:18px}
+ .day-spread{gap:40px}.habit p{font-size:18px}.habit blockquote{font-size:17px}.day-spreads{gap:76px}
+ .dialogue-grid{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:36px}.exchange dd{font-size:22px}
+ .voices{grid-template-columns:repeat(2,minmax(0,1fr))}.story-list{gap:40px}.journey-grid{gap:20px}
+}
+@media(min-width:701px) and (max-width:900px){
+ .hero-art{display:flex;align-items:center;justify-content:flex-end}
+ .hero-art img{width:100%;height:auto;max-height:100%;mask-image:linear-gradient(90deg,transparent 0%,#000 28%),linear-gradient(180deg,transparent 0%,#000 12%,#000 88%,transparent 100%);mask-composite:intersect}
+}
+@media(max-width:700px){
+ :root{--gutter:24px;--header-h:64px;--space-section:72px}
+ body{font-size:18px;line-height:1.65}
+ .nav{min-height:64px;column-gap:16px;row-gap:0}.brand{font-size:22px;min-height:52px}
+ .menu-toggle{flex:none}
+ .js .menu-toggle{display:block}
+ .navlinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px;padding-block:8px 16px}
+ .js .navlinks{display:none;position:absolute;top:100%;left:0;width:100%;background:var(--deep);padding:12px var(--gutter) 20px;border-bottom:1px solid var(--rule);max-height:calc(100svh - var(--header-h));overflow-y:auto}
+ .js .navlinks.is-open{display:grid}.navlinks a{font-size:18px;min-height:48px;white-space:normal;line-height:1.35;padding:8px 0}
+ .navlinks a::after{bottom:4px;right:28px}.scroll-trace{display:none}
+ .hero{min-height:calc(100svh - var(--header-h));align-items:end;background:var(--ground)}
+ .hero-art{inset:0 12px auto 12px;height:76%;min-height:490px;z-index:-2}
+ .hero-art img{width:100%;margin-left:0;mask-image:none;object-fit:cover;object-position:60% 13%;animation:none}
+ .hero::before{background:linear-gradient(0deg,#151420 0%,#151420fa 18%,#151420cc 35%,#15142000 66%),linear-gradient(90deg,#15142035,transparent 45%)}
+ .hero-copy{width:100%;padding-top:clamp(270px,36svh,360px);padding-bottom:32px}
+ .hero h1{font-size:clamp(58px,14.4vw,90px);margin-bottom:22px;letter-spacing:-.035em;line-height:1.18;white-space:normal;overflow-wrap:anywhere}
+ .hero-text{font-size:19px;line-height:1.55;max-width:33ch}.hero-jump{font-size:18px;margin-top:22px;min-height:48px}
+ .chapter-title{font-size:clamp(36px,7.5vw,44px);line-height:1.25;letter-spacing:-.02em;margin-bottom:36px;max-width:19ch}
+ .appearance-grid{grid-template-columns:minmax(0,1fr);gap:24px}.appearance-grid>div{display:contents}
+ .appearance .chapter-title,.appearance .lead,.appearance .details,.appearance-figure{grid-column:1;grid-row:auto;align-self:auto}
+ .appearance .chapter-title{padding-top:0}.appearance .lead{margin-bottom:0}.appearance .chapter-title{max-width:none;margin-bottom:28px;font-size:clamp(36px,7.5vw,44px)}
+ .appearance .lead,.appearance .details{margin-left:0;max-width:none}
+ .appearance .lead{font-size:18px;line-height:1.65}.details li{font-size:18px;line-height:1.6;padding-block:14px}
+ .appearance-figure{width:min(100%,380px);justify-self:center}
+ .habits .chapter-title{margin-bottom:40px}.day-spreads{gap:64px}.day-spread{grid-template-columns:minmax(0,1fr);gap:28px}
+ .day-copy,.day-reverse .day-copy{padding-inline:0}
+ .day-reverse .day-copy,.day-reverse .day-figure{grid-column:auto;grid-row:auto}
+ .day-figure{grid-row:1}.day-copy{grid-row:2}.day-reverse .day-figure{grid-row:1}.day-reverse .day-copy{grid-row:2}
+ .habit h3{font-size:27px;line-height:1.32;margin-bottom:16px;max-width:24ch}.habit p{font-size:18px;line-height:1.65}
+ .habit blockquote{font-size:17px;line-height:1.55;margin:9px 0 0 12px}.habit+.habit{margin-top:44px}.day-pair{gap:64px}
+ .conversation .chapter-title{margin-bottom:32px}.dialogue-grid{grid-template-columns:minmax(0,1fr);gap:36px}
+ .dialogue-aside{position:static;max-width:380px;justify-self:center;margin-top:12px}
+ .dialogue-aside img{height:auto;mask-image:none}
+ .dialogue{gap:24px}.exchange dt{font-size:17px}.exchange dd{font-size:21px;line-height:1.45}
+ .rumors .chapter-title{margin-bottom:40px}.voices{grid-template-columns:minmax(0,1fr);gap:38px}.voice{padding:24px;min-height:0}.voice blockquote{font-size:22px;line-height:1.5}.voice figcaption{margin-top:14px;font-size:18px}
+ .story-list{grid-template-columns:minmax(0,1fr);gap:36px}.story-button span:first-child{font-size:24px}.story-button{gap:16px}.unreleased{gap:12px}
+ .journey{padding-top:32px}.gallery-shell{--gallery-height:clamp(140px,46vw,230px);--gallery-inset:0px;margin-inline:0}.journey-grid{gap:18px}.journey-entry{width:auto}
+ .gallery-control{width:48px;height:64px;padding:8px}.gallery-prev{left:-12px;background:linear-gradient(90deg,#151420cc,transparent)}.gallery-next{right:-12px;background:linear-gradient(270deg,#151420cc,transparent)}
+ .gallery-control svg{width:25px;height:25px}
+ .lightbox-stage{padding:70px 8px}.lightbox-image{max-width:calc(100vw - 16px);max-height:calc(100dvh - 170px)}
+ .lightbox button{width:48px;height:48px;padding:8px}.lightbox button:focus-visible{outline-offset:-3px}.lightbox-prev{left:0;background:linear-gradient(90deg,#070912cc,transparent)}.lightbox-next{right:0;background:linear-gradient(270deg,#070912cc,transparent)}.lightbox-close{right:6px;top:10px}
+ .journey-entry figcaption{font-size:18px;margin-top:16px}
+ .footer-inner{flex-direction:column;align-items:flex-start;gap:8px;font-size:17px}.site-footer{padding-block:24px}
+}
+@media(max-width:370px){:root{--gutter:18px}.hero-copy{padding-top:310px}.hero h1{font-size:58px}.hero-text{font-size:18px}.chapter-title{font-size:35px}.story-button{flex-wrap:wrap;gap:8px}}
+@media(prefers-reduced-motion:reduce){html,html.page-ready{scroll-behavior:auto}.hero-art img,.hero h1 .letter{animation:none}.js .chapter-title{opacity:1;transition:none}.navlinks a::after,.hero-jump span{transition:none}}
+</style>
+</head><body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="site-header"><nav aria-label="Разделы страницы" class="nav">
+<a class="brand" href="#home">Касель</a>
+<button aria-controls="section-menu" aria-expanded="false" class="menu-toggle" type="button">Разделы</button>
+<div class="navlinks" id="section-menu"><a href="#appearance">Внешность</a><a href="#habits">За день</a><a href="#talk">Разговор</a><a href="#rumors">Слухи</a><a href="#stories">Истории</a><a href="#gallery">Кадры</a></div>
+</nav><div aria-hidden="true" class="reading-progress"></div></header>
+<canvas aria-hidden="true" class="scroll-trace"></canvas>
+<canvas aria-hidden="true" class="cursor-trail"></canvas>
+<main id="main">
+<section aria-labelledby="name" class="hero" id="home">
+<div class="hero-art"><img alt="Портрет Каселя: тёмные волосы с белой прядью, серебряное кольцо в ухе и сливовый плащ" class="" decoding="async" fetchpriority="high" height="1501" loading="eager" src="assets/hero.webp" width="1502"/></div>
+<div class="wrap"><div class="hero-copy"><h1 id="name">Касель</h1><p class="hero-text">У каждого странника есть причина не возвращаться домой, история, которую он не спешит рассказывать, и свои представления о том, куда следует идти дальше.</p><div class="hero-actions"><a class="hero-jump" href="#appearance">Познакомиться<span aria-hidden="true">↓</span></a><a class="hero-jump hero-stories" href="#stories">К историям<span aria-hidden="true">↓</span></a></div></div></div>
+</section>
+<section class="chapter appearance" id="appearance"><div class="wrap appearance-grid">
+<div><h2 class="chapter-title">Как он выглядит</h2><p class="lead">Несколько печальный вид Каселя может ввести вас в заблуждение. Не торопитесь утешать его или интересоваться, что случилось. Вполне возможно, что он просто наслаждается тишиной и до вашего появления был совершенно доволен жизнью.</p><ul class="details"><li><strong>Высокий темноволосый эльф.</strong> Бледная кожа, тонкие черты лица. На человеческий взгляд ему около двадцати трёх лет.</li><li><strong>Чёрные волосы с белой прядью.</strong> Собраны на затылке, хотя несколько прядей неизменно выбиваются из пучка и падают на лицо.</li><li><strong>Почти бесцветные серо-голубые глаза.</strong> Хмурится чаще, чем улыбается. Причём далеко не всегда для этого есть причина.</li><li><strong>Серебряное кольцо в заострённом ухе.</strong> Скромное и единственное его украшение.</li><li><strong>Прямая осанка и лёгкая походка.</strong> В его движениях заметны годы тренировок.</li><li><strong>Вооружён двумя клинками и луком.</strong> Привычнее видеть его с оружием, чем без него.</li></ul></div>
+<figure class="appearance-figure"><img alt="Касель стоит у каменной стены таверны, скрестив руки на груди" class="" decoding="async" height="1563" loading="lazy" src="assets/appearance-tavern.webp?v=2891328b" width="919"/></figure>
+</div></section>
+<section class="chapter habits" id="habits"><div class="wrap"><h2 class="chapter-title">Что вы заметите за день</h2>
+<div class="day-spreads">
+<div class="day-pair">
+<div class="day-spread"><div class="day-copy"><article class="habit"><h3>Присматривает за братом</h3><p>Даже если братья разошлись по своим делам, ближе к вечеру Касель непременно поинтересуется, где Каэл. Опыт совместной жизни подсказывает ему, что отсутствие неприятностей ещё не означает, что брат не успел их устроить.</p><blockquote>— Он обещал не ввязываться в неприятности. Именно это меня и беспокоит.</blockquote></article></div><figure class="day-figure"><img alt="Касель стоит рядом с Каэлом за карточным столом, держа руку на рукояти клинка" class="" decoding="async" height="1002" loading="lazy" src="assets/day-protection.webp" width="1401"/></figure></div>
+<div class="day-spread day-reverse"><div class="day-copy"><article class="habit"><h3>Дурное расположение духа</h3><p>Время от времени на Каселя находит такая тоска, что даже привычные колкости куда-то исчезают. Он может подолгу смотреть вдаль, совершенно погрузившись в собственные мысли. Причём никакого особенного происшествия этому может и не предшествовать.</p><blockquote>— Пожалуй, сегодня я предпочту вино вашему оптимизму.</blockquote></article></div><figure class="day-figure"><img alt="Касель сидит на каменных ступенях ночного города, задумчиво держа кинжал" decoding="async" height="941" loading="lazy" src="assets/day-melancholy.webp" width="1495"/></figure></div>
+</div>
+<div class="day-spread"><div class="day-copy"><article class="habit"><h3>Становится разговорчивее за вином</h3><p>После нескольких кубков вина из Каселя наконец можно выудить больше десяти слов подряд. Выясняется, что он вполне способен поддерживать непринуждённую беседу, рассказывать истории и даже получать удовольствие от компании. Главное — не удивляться этому слишком громко.</p><blockquote>— Нет, эту историю вы явно слышали от моего брата. Позвольте рассказать, как всё было на самом деле.</blockquote></article><article class="habit"><h3>Оживляется в споре</h3><p>Иногда Касель оказывается весьма увлечённым собеседником. Особенно когда предмет разговора вызывает у него интерес, а чужое мнение — желание его оспорить. В такие моменты он даже забывает о своей привычной меланхолии.</p><blockquote>— Хорошо, допустим, ты прав. Тогда объясни мне одну вещь…</blockquote></article></div><figure class="day-figure"><img alt="Касель с кубком вина оживлённо беседует с посетителем таверны" class="" decoding="async" height="1002" loading="lazy" src="assets/day-bar.webp" width="1570"/></figure></div>
+<div class="day-spread day-reverse"><div class="day-copy"><article class="habit"><h3>Не церемонится</h3><p>Если за общим столом никто не решается высказать то, о чём думают все, Касель вполне может озвучить это сам. Причём в такой формулировке, на которую мало кто осмелился бы.</p><blockquote>— Мы ведь все об этом подумали. Не понимаю, зачем молчать.</blockquote></article></div><figure class="day-figure"><img alt="Касель высказывает своё мнение собеседникам за общим столом" class="" decoding="async" height="941" loading="lazy" src="assets/day-dispute.webp" width="1672"/></figure></div>
+</div></div></section>
+<section class="chapter conversation" id="talk"><div class="wrap"><h2 class="chapter-title">Если подсесть к нему</h2>
+<div class="dialogue-grid"><aside aria-label="Иллюстрация к разговору" class="dialogue-aside"><img alt="Касель сидит в кресле в таверне, опираясь щекой на руку и жестикулируя" class="" decoding="async" height="1448" loading="lazy" src="assets/talk-seated.webp" width="1086"/></aside>
+<dl class="dialogue"><div class="exchange"><dt>— Зачем странствуешь?</dt><dd>— По личным обстоятельствам. Не думаю, что вам будет особенно интересно.</dd></div>
+<div class="exchange"><dt>— Ты всегда такой серьёзный?</dt><dd>— Нет, специально для вас сегодня стараюсь.</dd></div>
+<div class="exchange"><dt>— Расскажешь что-нибудь о себе?</dt><dd>— Мой брат скоро вернётся. Уверен, он с удовольствием расскажет вам обо мне даже то, чего я сам о себе не знаю. <span class="kael-arrival">Вот и он, <a class="kael-link" href="https://zaxarovaav-lang.github.io/kael/" rel="noopener noreferrer" target="_blank">Каэл</a>.</span></dd></div>
+<div class="exchange"><dt>— Ты хорошо владеешь клинками?</dt><dd>— Достаточно хорошо, чтобы пока оставаться при жизни.</dd></div>
+<div class="exchange"><dt>— Откуда у тебя белая прядь?</dt><dd>— Поживите с моим братом хотя бы год. Удивительно, что я до сих пор не поседел целиком.</dd></div>
+<div class="exchange"><dt>— Вы с братом двойняшки? Кто из вас старше?</dt><dd>— Я. На десять минут. Хотя порой мне кажется, что лет на двадцать.</dd></div>
+<div class="exchange"><dt>— Как ты относишься к азартным играм?</dt><dd>— Я предпочитаю знать, за что теряю деньги.</dd></div>
+<div class="exchange"><dt>— Тебе никогда не хотелось бросить всё и поселиться где-нибудь в спокойном месте?</dt><dd>— Хотелось. Но пока обстоятельства складываются иначе.</dd></div></dl></div></div></section>
+<section class="chapter rumors" id="rumors"><div class="wrap"><h2 class="chapter-title">Что болтают у стойки</h2><div class="voices"><figure class="voice"><blockquote>«Когда Касель был маленьким, мне казалось, что с возрастом он станет веселее. Теперь мне кажется, что с возрастом веселее стал я! Надо же кому-то было исправлять положение».</blockquote><figcaption>— Бенни</figcaption></figure>
+<figure class="voice"><blockquote>«Люблю его шутки, но только когда они не обо мне».</blockquote><figcaption>— Завсегдатай таверны</figcaption></figure>
+<figure class="voice"><blockquote>«Покупатель хороший. Знает, чего хочет, попусту не торгуется. А вот комплиментами его разговорить не пытайтесь. Я пробовала — только время потеряла».</blockquote><figcaption>— Торговка</figcaption></figure>
+<figure class="voice"><blockquote>«Ох, сколько замечательных упражнений тогда я для него придумал! Бенни половину запретил, а зря. А фантазия у меня, смею заметить, богатая!»</blockquote><figcaption>— Георгий</figcaption></figure>
+<figure class="voice"><blockquote>«Да вы не смотрите, что он хмурый. Это ещё ничего не значит. Вот когда он начинает со мной подчёркнуто вежливо разговаривать, тогда действительно пора беспокоиться».</blockquote><figcaption>— Каэл</figcaption></figure>
+<figure class="voice"><blockquote>«Спорили мы с ним часа два. Я уже приготовился ещё полвечера отстаивать свою точку зрения, а он вдруг говорит: „Пожалуй, ты прав“ — и сидит как ни в чём не бывало. А мне теперь что делать со всеми моими доводами?»</blockquote><figcaption>— Случайный знакомый</figcaption></figure></div></div></section>
+<section class="chapter stories" id="stories"><div class="wrap"><h2 class="chapter-title">Истории</h2>
+<div class="story-list"><div class="story-feature"><a class="story-button story-link" href="story-wineskin.html"><span>История винного бурдюка</span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"></path></svg></a></div><div class="unreleased"><button aria-label="Биография · часть I — недоступна" class="story-button" disabled="" type="button"><span>Биография · часть I</span><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="11" rx="1" width="14" x="5" y="10"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"></path></svg></button><button aria-label="Биография · часть II — недоступна" class="story-button" disabled="" type="button"><span>Биография · часть II</span><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="11" rx="1" width="14" x="5" y="10"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"></path></svg></button></div></div>
+</div></section>
+<section class="chapter journey" id="gallery"><div class="wrap"><h2 class="chapter-title">Кадры из путешествия</h2><div class="gallery-shell"><div class="gallery-controls"><button aria-controls="journey-track" aria-label="Предыдущие кадры" class="gallery-control gallery-prev" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m14 5-7 7 7 7"></path></svg></button><button aria-controls="journey-track" aria-label="Следующие кадры" class="gallery-control gallery-next" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m10 5 7 7-7 7"></path></svg></button></div><div aria-label="Кадры из путешествия. Листайте стрелками влево и вправо." class="journey-grid" id="journey-track" role="region" tabindex="0">
+<figure class="journey-entry"><a aria-label="Открыть изображение: Каэл и Касель идут по ночному городу под дождём" class="gallery-image" draggable="false" href="assets/journey-night.webp"><img alt="Каэл и Касель идут по ночному городу под дождём" decoding="async" draggable="false" height="939" loading="lazy" src="assets/journey-night.webp" width="1675"/></a></figure>
+<figure class="journey-entry"><a aria-label="Открыть изображение: Одновременный удар" class="gallery-image" draggable="false" href="assets/journey-simultaneous-strike.webp"><img alt="Каэл и Касель одновременно направляют клинки вперёд" decoding="async" draggable="false" height="1024" loading="lazy" src="assets/journey-simultaneous-strike.webp" width="768"/></a><figcaption>Одновременный удар</figcaption></figure>
+<figure class="journey-entry"><a aria-label="Открыть изображение: Касель на рассветном лугу рассматривает шрамы на боку" class="gallery-image" draggable="false" href="assets/journey-scars.webp"><img alt="Касель на рассветном лугу рассматривает шрамы на боку" class="" decoding="async" draggable="false" height="1452" loading="lazy" src="assets/journey-scars.webp" width="1083"/></a><figcaption>Касель просыпается и рассматривает два новых шрама.</figcaption></figure></div></div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><span>За Каселя играет Юля.</span><a href="#home">К началу страницы ↑</a></div></footer>
+<dialog aria-label="Просмотр кадров из путешествия" class="lightbox"><div class="lightbox-stage"><figure><img alt="" class="lightbox-image"/><figcaption class="lightbox-caption"></figcaption></figure></div><button aria-label="Закрыть просмотр" autofocus="" class="lightbox-close" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"></path></svg></button><button aria-label="Предыдущее изображение" class="lightbox-prev" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m15 4-8 8 8 8"></path></svg></button><button aria-label="Следующее изображение" class="lightbox-next" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m9 4 8 8-8 8"></path></svg></button></dialog><script>
+document.documentElement.classList.add('js');
+const header=document.querySelector('.site-header');
+const toggle=document.querySelector('.menu-toggle');
+const menu=document.querySelector('.navlinks');
+const links=[...menu.querySelectorAll('a')];
+const chapters=[...document.querySelectorAll('main section[id]')];
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+let headerHeight=header.getBoundingClientRect().height;
+function syncHeader(){headerHeight=header.getBoundingClientRect().height;document.documentElement.style.setProperty('--header-h',headerHeight+'px');schedule();}
+function closeMenu(){toggle.setAttribute('aria-expanded','false');menu.classList.remove('is-open');}
+toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));menu.classList.toggle('is-open',open);});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){closeMenu();toggle.focus();}});
+document.addEventListener('click',event=>{if(!header.contains(event.target))closeMenu();});
+header.addEventListener('focusout',()=>{requestAnimationFrame(()=>{if(!header.contains(document.activeElement))closeMenu();});});
+links.forEach(link=>link.addEventListener('click',closeMenu));
+if('ResizeObserver' in window)new ResizeObserver(syncHeader).observe(header);
+const canvas=document.querySelector('.scroll-trace');
+const context=canvas.getContext('2d');
+function paintTrace(progress){
+ if(!context||innerWidth<=700)return;
+ const rect=canvas.getBoundingClientRect(),ratio=Math.min(devicePixelRatio||1,2);
+ const width=Math.round(rect.width*ratio),height=Math.round(rect.height*ratio);
+ if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
+ context.setTransform(ratio,0,0,ratio,0,0);context.clearRect(0,0,rect.width,rect.height);
+ // Scroll reveals a moving window onto fixed, interlaced blade trajectories.
+ // Neither the period nor the width depends on scroll progress: no stretching.
+ const intervals=[190,260,220,310,205,275];
+ function phaseAt(y){
+  const distance=y+95,cycle=Math.floor(distance/1460);
+  let local=distance-cycle*1460,index=0;
+  while(index<5 && local>intervals[index])local-=intervals[index++];
+  const length=intervals[index],u=local/length,k=length/250-1;
+  return {angle:(cycle*6+index+u+k*Math.sin(2*Math.PI*u)/(2*Math.PI))*Math.PI-Math.PI/2,
+   rate:Math.PI/length*(1+k*Math.cos(2*Math.PI*u))};
+ }
+ const travel=scrollY*.42;
+ const head=26+(rect.height-42)*progress;
+ const visible=Math.max(120,rect.height-32);
+ const start=Math.max(0,travel-visible),span=travel-start;
+ if(span<2)return;
+ const offset=travel-head,center=rect.width/2,amplitude=rect.width*.24;
+ const light=context.createLinearGradient(0,Math.max(0,start-offset),0,head);
+ light.addColorStop(0,'rgba(147,130,219,0)');
+ light.addColorStop(.14,'rgba(165,145,232,.08)');
+ light.addColorStop(.48,'rgba(196,182,255,.46)');
+ light.addColorStop(.88,'rgba(235,228,255,.95)');
+ light.addColorStop(1,'rgba(197,183,255,.65)');
+ for(let strand=0;strand<2;strand++){
+  const sign=strand?-1:1,outer=[],inner=[],core=[];
+  for(let t=start;t<=travel+1;t+=2){
+   const y=Math.min(t,travel),phase=phaseAt(y);
+   // Close both cuts into a fine split point, whatever the crossing phase.
+   const remaining=travel-y,u=Math.max(0,1-remaining/56);
+   const cap=u*u*(3-2*u),capRate=6*u*(1-u)/56;
+   const wave=sign*amplitude*Math.cos(phase.angle),end=sign*1.1;
+   const x=center+wave*(1-cap)+end*cap;
+   const slope=-sign*amplitude*phase.rate*Math.sin(phase.angle)*(1-cap)+(end-wave)*capRate;
+   const normal=1/Math.hypot(1,slope),tip=Math.min(1,remaining/24);
+   const nick=remaining<24 ? .65+.35*Math.abs(Math.sin(remaining*.3)) : 1;
+   const edge=(.3+2.3*Math.pow(Math.abs(Math.sin(phase.angle)),3))*tip*nick;
+   outer.push([x+edge*normal,y-offset-edge*slope*normal]);
+   inner.push([x-edge*.28*normal,y-offset+edge*.28*slope*normal]);
+   if(remaining>12)core.push([x,y-offset]);
+  }
+  context.beginPath();context.moveTo(...outer[0]);outer.slice(1).forEach(p=>context.lineTo(...p));
+  inner.reverse().forEach(p=>context.lineTo(...p));context.closePath();
+  context.fillStyle=light;context.shadowColor='rgba(155,135,247,.3)';context.shadowBlur=5;context.fill();
+  context.shadowBlur=0;context.strokeStyle=light;context.lineWidth=.65;
+  if(core.length){context.beginPath();context.moveTo(...core[0]);core.slice(1).forEach(p=>context.lineTo(...p));context.stroke();}
+
+ }
+}
+let scheduled=false;
+function update(){
+ const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+ const progress=Math.min(1,Math.max(0,scrollY/max));
+ document.documentElement.style.setProperty('--progress',progress.toFixed(5));
+ let current=chapters.filter(section=>section.getBoundingClientRect().top<=headerHeight+40).at(-1);
+ if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)current=chapters.at(-1);
+ links.forEach(link=>{if(current&&link.hash==='#'+current.id)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});
+ paintTrace(progress);scheduled=false;
+}
+function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(update);}}
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',()=>{if(innerWidth>700)closeMenu();syncHeader();});
+const heading=document.querySelector('.hero h1');
+// Each text block enters once per page load, following the reference's blur/mask approach.
+if('IntersectionObserver' in window && !reduced.matches){
+ const targets=[...document.querySelectorAll('.appearance .lead,.details li,.habit p,.habit blockquote,.exchange,.voice blockquote,.voice figcaption,.story-button,.journey-entry figcaption')];
+ const reveal=element=>{element.classList.add('is-revealed');textObserver.unobserve(element);};
+ const textObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{if(entry.isIntersecting)reveal(entry.target);});
+ },{rootMargin:'0px 0px -7% 0px',threshold:.01});
+ targets.forEach(element=>{
+  element.classList.add('ink-reveal');
+  if(element.matches('.habit blockquote'))element.classList.add('quote-reveal');
+  textObserver.observe(element);
+ });
+ document.addEventListener('focusin',event=>{const element=event.target.closest('.ink-reveal');if(element)reveal(element);});
+ reduced.addEventListener('change',event=>{if(event.matches)targets.forEach(reveal);});
+}
+document.fonts.ready.then(syncHeader);
+window.addEventListener('load',syncHeader);
+// Let the browser restore the actual reading position; never force a stale URL anchor on reload.
+window.addEventListener('pageshow',()=>{requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.add('page-ready')));});
+syncHeader();
+
+
+const track=document.querySelector('.journey-grid');
+const previous=document.querySelector('.gallery-prev');
+const next=document.querySelector('.gallery-next');
+const lightbox=document.querySelector('.lightbox');
+const largeImage=lightbox.querySelector('.lightbox-image');
+const largeCaption=lightbox.querySelector('.lightbox-caption');
+const modalPrevious=lightbox.querySelector('.lightbox-prev');
+const modalNext=lightbox.querySelector('.lightbox-next');
+let galleryAtEnd=true,galleryTouched=false,drag=null,suppressClickUntil=0,openedFrom=null,currentImage=0;
+function galleryLinks(){return [...track.querySelectorAll('.gallery-image')];}
+function galleryState(){const end=track.scrollWidth-track.clientWidth;previous.disabled=track.scrollLeft<=2;next.disabled=track.scrollLeft>=end-2;galleryAtEnd=next.disabled;track.parentElement.classList.toggle('has-previous',!previous.disabled);track.parentElement.classList.toggle('has-next',!next.disabled);}
+function latestFrames(){track.scrollLeft=track.scrollWidth;galleryState();}
+function stepGallery(direction){galleryTouched=true;track.scrollBy({left:direction*track.clientWidth*.7,behavior:reduced.matches?'instant':'smooth'});}
+previous.addEventListener('click',()=>stepGallery(-1));next.addEventListener('click',()=>stepGallery(1));
+track.addEventListener('scroll',galleryState,{passive:true});
+track.addEventListener('wheel',()=>{galleryTouched=true;},{passive:true});
+track.addEventListener('dragstart',event=>event.preventDefault());
+track.addEventListener('pointerdown',event=>{galleryTouched=true;if(event.pointerType!=='mouse'||event.button!==0)return;drag={id:event.pointerId,x:event.clientX,y:event.clientY,left:track.scrollLeft,moved:false};});
+track.addEventListener('pointermove',event=>{if(!drag||event.pointerId!==drag.id)return;const dx=event.clientX-drag.x,dy=event.clientY-drag.y;if(!drag.moved&&Math.abs(dx)>6&&Math.abs(dx)>Math.abs(dy)){drag.moved=true;track.setPointerCapture(event.pointerId);track.classList.add('is-dragging');}if(drag.moved){event.preventDefault();track.scrollLeft=drag.left-dx;}});
+function finishDrag(){if(!drag)return;const state=drag;drag=null;if(state.moved)suppressClickUntil=performance.now()+160;track.classList.remove('is-dragging');if(track.hasPointerCapture(state.id))track.releasePointerCapture(state.id);}
+['pointerup','pointercancel','lostpointercapture'].forEach(type=>track.addEventListener(type,finishDrag));window.addEventListener('blur',finishDrag);
+track.addEventListener('click',event=>{if(performance.now()<suppressClickUntil){event.preventDefault();event.stopImmediatePropagation();return;}const link=event.target.closest('.gallery-image');if(!link||!track.contains(link)||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||!lightbox.showModal)return;event.preventDefault();openedFrom=link;showLarge(galleryLinks().indexOf(link));lightbox.showModal();document.documentElement.classList.add('lightbox-open');},true);
+track.addEventListener('keydown',event=>{if(event.target!==track)return;let used=true;if(event.key==='ArrowLeft')stepGallery(-1);else if(event.key==='ArrowRight')stepGallery(1);else if(event.key==='Home'){galleryTouched=true;track.scrollTo({left:0,behavior:reduced.matches?'instant':'smooth'});}else if(event.key==='End'){galleryTouched=true;latestFrames();}else used=false;if(used)event.preventDefault();});
+function showLarge(index){const links=galleryLinks();currentImage=Math.max(0,Math.min(index,links.length-1));const link=links[currentImage],img=link.querySelector('img');largeImage.src=link.href;largeImage.alt=img.alt;largeCaption.textContent=link.closest('figure').querySelector('figcaption')?.textContent||'';modalPrevious.disabled=currentImage===0;modalNext.disabled=currentImage===links.length-1;}
+modalPrevious.addEventListener('click',()=>showLarge(currentImage-1));modalNext.addEventListener('click',()=>showLarge(currentImage+1));
+lightbox.querySelector('.lightbox-close').addEventListener('click',()=>lightbox.close());
+lightbox.addEventListener('click',event=>{if(event.target===lightbox||event.target.classList.contains('lightbox-stage'))lightbox.close();});
+lightbox.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();showLarge(currentImage+(event.key==='ArrowLeft'?-1:1));}});
+lightbox.addEventListener('close',()=>{document.documentElement.classList.remove('lightbox-open');openedFrom?.focus({preventScroll:true});});
+if('ResizeObserver' in window)new ResizeObserver(()=>{if(galleryAtEnd)latestFrames();else galleryState();}).observe(track);
+function prepareGallery(){const pictures=[...track.querySelectorAll('img')];pictures.forEach(img=>{img.loading='eager';img.draggable=false;if(!img.closest('.gallery-image')){const link=document.createElement('a');link.className='gallery-image';link.href=img.src;link.draggable=false;link.setAttribute('aria-label','Открыть изображение: '+img.alt);img.before(link);link.append(img);}});Promise.all(pictures.map(img=>img.decode().catch(()=>{}))).then(()=>{if(!galleryTouched||galleryAtEnd)latestFrames();else galleryState();});if(!galleryTouched)latestFrames();}
+new MutationObserver(()=>{galleryTouched=false;prepareGallery();}).observe(track,{childList:true});
+prepareGallery();
+</script>
+</body></html>
